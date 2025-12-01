@@ -1,0 +1,30 @@
+services:
+
+  payflow-api:
+    build:
+      context: .
+      dockerfile: PayFlow.API/Dockerfile
+    ports:
+      - "8085:80"
+    environment:
+      - FastPayBaseUrl=http://mock-fastpay:8080
+      - SecurePayBaseUrl=http://mock-securepay:8080
+    depends_on:
+      - mock-fastpay
+      - mock-securepay
+
+  mock-fastpay:
+    build:
+      context: ./Mock.FastPay.API
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+
+  mock-securepay:
+    build:
+      context: ./Mock.SecurePay.API
+    ports:
+      - "5002:8080"
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:8080

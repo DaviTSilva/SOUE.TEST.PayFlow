@@ -1,0 +1,6 @@
+@Mock.FastPay.API_HostAddress = http://localhost:5242
+
+GET {{Mock.FastPay.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
